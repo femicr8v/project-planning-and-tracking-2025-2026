@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizational Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #7c3aed;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .organizations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .org-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-top: 6px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .org-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            opacity: 0.05;
+            background: radial-gradient(circle at top, currentColor 0%, transparent 70%);
+        }
+        
+        .org-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .org-card.primary {
+            border-top-color: #7c3aed;
+        }
+        
+        .org-card.secondary {
+            border-top-color: #0f9b0f;
+        }
+        
+        .org-card.tertiary {
+            border-top-color: #f59e0b;
+        }
+        
+        .org-card.quaternary {
+            border-top-color: #ef4444;
+        }
+        
+        .org-card.quinary {
+            border-top-color: #3b82f6;
+        }
+        
+        .org-card.senary {
+            border-top-color: #ec4899;
+        }
+        
+        .org-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .org-icon {
+            font-size: 40px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .org-title {
+            flex: 1;
+        }
+        
+        .org-title h2 {
+            font-size: 26px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .org-subtitle {
+            font-size: 14px;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: -5px;
+            right: 0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-planning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-development {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .org-description {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .focus-areas {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .focus-areas h3 {
+            font-size: 14px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .focus-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .focus-tag {
+            background: white;
+            color: #4a5568;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .timeline-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .timeline-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .timeline-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timeline-items {
+            list-style: none;
+        }
+        
+        .timeline-items li {
+            padding: 8px 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .timeline-items li::before {
+            content: '▸';
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .organizations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Organizational Overview</h1>
+            <p class="subtitle">Strategic Portfolio of Projects & Ventures</p>
+        </div>
+        
+        <div class="organizations-grid">
+            <!-- The Lean Plug -->
+            <div class="org-card primary">
+                <div class="org-header">
+                    <div class="org-icon">🔌</div>
+                    <div class="org-title">
+                        <h2>The Lean Plug</h2>
+                        <div class="org-subtitle">Connection & Growth Platform</div>
+                    </div>
+                    <span class="status-badge status-planning">Planning</span>
+                </div>
+                <p class="org-description">
+                    Strategic networking and business development platform focused on creating meaningful connections and opportunities.
+                </p>
+                <div class="focus-areas">
+                    <h3>Focus Areas</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Networking</span>
+                        <span class="focus-tag">Partnerships</span>
+                        <span class="focus-tag">Growth</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MultEdge -->
+            <div class="org-card secondary">
+                <div class="org-header">
+                    <div class="org-icon">🚀</div>
+                    <div class="org-title">
+                        <h2>MultEdge</h2>
+                        <div class="org-subtitle">Multi-Faceted Solutions</div>
+                    </div>
+                    <span class="status-badge status-active">Active</span>
+                </div>
+                <p class="org-description">
+                    Core operational hub providing integrated solutions across multiple domains and markets.
+                </p>
+                <div class="focus-areas">
+                    <h3>Current Projects</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Site Development</span>
+                        <span class="focus-tag">Social Media</span>
+                        <span class="focus-tag">2026 CC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DiaspoNaija -->
+            <div class="org-card tertiary">
+                <div class="org-header">
+                    <div class="org-icon">🌍</div>
+                    <div class="org-title">
+                        <h2>DiaspoNaija</h2>
+                        <div class="org-subtitle">Diaspora Community Platform</div>
+                    </div>
+                    <span class="status-badge status-active">Launching</span>
+                </div>
+                <p class="org-description">
+                    Premium subscription-based community platform connecting the Nigerian diaspora with exclusive content and networking opportunities.
+                </p>
+                <div class="focus-areas">
+                    <h3>Key Features</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Discord Community</span>
+                        <span class="focus-tag">Premium Content</span>
+                        <span class="focus-tag">Subscriptions</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KBN -->
+            <div class="org-card quaternary">
+                <div class="org-header">
+                    <div class="org-icon">📊</div>
+                    <div class="org-title">
+                        <h2>KBN</h2>
+                        <div class="org-subtitle">Knowledge & Business Network</div>
+                    </div>
+                    <span class="status-badge status-planning">Planning</span>
+                </div>
+                <p class="org-description">
+                    Strategic business network focused on training, goal setting, and professional development initiatives.
+                </p>
+                <div class="focus-areas">
+                    <h3>2026 Priorities</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Goal Setting</span>
+                        <span class="focus-tag">Training</span>
+                        <span class="focus-tag">2026 Plan</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SWD -->
+            <div class="org-card quinary">
+                <div class="org-header">
+                    <div class="org-icon">💻</div>
+                    <div class="org-title">
+                        <h2>SWD</h2>
+                        <div class="org-subtitle">Software Development</div>
+                    </div>
+                    <span class="status-badge status-development">Development</span>
+                </div>
+                <p class="org-description">
+                    Technical development arm focused on creating and maintaining digital platforms and solutions.
+                </p>
+                <div class="focus-areas">
+                    <h3>Active Work</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Site Development</span>
+                        <span class="focus-tag">Testing & QA</span>
+                        <span class="focus-tag">Optimization</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CV Oracle -->
+            <div class="org-card senary">
+                <div class="org-header">
+                    <div class="org-icon">📄</div>
+                    <div class="org-title">
+                        <h2>CV Oracle</h2>
+                        <div class="org-subtitle">Career Services Platform</div>
+                    </div>
+                    <span class="status-badge status-development">Q1 2026</span>
+                </div>
+                <p class="org-description">
+                    Professional career services platform providing CV and career development resources.
+                </p>
+                <div class="focus-areas">
+                    <h3>Launch Tasks</h3>
+                    <div class="focus-list">
+                        <span class="focus-tag">Site Completion</span>
+                        <span class="focus-tag">User Onboarding</span>
+                        <span class="focus-tag">Launch Prep</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timeline Section -->
+        <div class="timeline-section">
+            <h2>📅 Strategic Timeline</h2>
+            <div class="timeline-grid">
+                <div class="timeline-card">
+                    <h3>
+                        <span>December 2025</span>
+                    </h3>
+                    <ul class="timeline-items">
+                        <li>EHA 10th Milestone</li>
+                        <li>DN Launch</li>
+                        <li>ForexX Live Account</li>
+                        <li>TLPE Training</li>
+                        <li>ME Site Revision</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-card">
+                    <h3>
+                        <span>January 2026</span>
+                    </h3>
+                    <ul class="timeline-items">
+                        <li>CV Oracle Launch</li>
+                        <li>SWD Site Launch</li>
+                        <li>TLP Site Updates</li>
+                        <li>Digital Literacy Blueprint</li>
+                        <li>ME Socials Launch</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-card">
+                    <h3>
+                        <span>Q1 2026</span>
+                    </h3>
+                    <ul class="timeline-items">
+                        <li>KBN Training Program</li>
+                        <li>Financial Projects Phase 10</li>
+                        <li>2026 Strategic Plans</li>
+                        <li>Growth & Scaling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January 2026 Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .action-points {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .action-points h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .action-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .action-item p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            margin-top: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+        
+        .timeline-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .timeline-card h3 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .task-item {
+            padding: 10px 0;
+            color: #4a5568;
+            font-size: 15px;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #667eea;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .emoji {
+            font-size: 28px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📅 January 2026 Projects</h1>
+            <p class="subtitle">New Year Strategic Initiatives & Development Pipeline</p>
+        </div>
+        
+        <div class="action-points">
+            <h2>⚡ Immediate Action Points</h2>
+            <div class="action-item">
+                <h3>📞 Call Apo (ME Site)</h3>
+                <p>Schedule and complete call to discuss MultEdge site updates and requirements</p>
+            </div>
+            <div class="action-item">
+                <h3>🎓 Tolusco/Olay TLP Elite Alumnidpress</h3>
+                <p>Follow up on TLP Elite program and update alumni database</p>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>
+                        <span class="emoji">📄</span>
+                        <span>CV Oracle Site</span>
+                    </h3>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Complete site development
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Launch preparation
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            User onboarding setup
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>
+                        <span class="emoji">💻</span>
+                        <span>SWD Site</span>
+                    </h3>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Site development
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Testing and QA
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Performance optimization
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>
+                        <span class="emoji">🌐</span>
+                        <span>TLP Site</span>
+                    </h3>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Site updates
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Content migration
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            SEO optimization
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>
+                        <span class="emoji">📚</span>
+                        <span>Digital Literacy Blueprint</span>
+                    </h3>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Blueprint completion
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Documentation
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Stakeholder review
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>
+                        <span class="emoji">📱</span>
+                        <span>ME Socials (fxds)</span>
+                    </h3>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Social media strategy
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Content calendar setup
+                        </li>
+                        <li class="task-item">
+                            <div class="checkbox"></div>
+                            Launch campaign
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>December 2025 Priorities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 6px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .project-card.priority-high {
+            border-left-color: #f56565;
+        }
+        
+        .project-card.priority-medium {
+            border-left-color: #ed8936;
+        }
+        
+        .project-card.priority-low {
+            border-left-color: #48bb78;
+        }
+        
+        .project-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .emoji {
+            font-size: 32px;
+        }
+        
+        .task-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .task-item {
+            padding: 12px 0;
+            color: #4a5568;
+            font-size: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #667eea;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .status-complete {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .status-progress {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+        
+        .status-pending {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 December 2025 Priorities</h1>
+            <p class="subtitle">Strategic Project Milestones & Action Items</p>
+        </div>
+        
+        <div class="grid">
+            <div class="project-card priority-high">
+                <div class="project-title">
+                    <span class="emoji">🏆</span>
+                    <span>EHA</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Complete 10th milestone
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Launch phase
+                    </li>
+                </ul>
+                <span class="status-badge status-progress">In Progress</span>
+            </div>
+            
+            <div class="project-card priority-high">
+                <div class="project-title">
+                    <span class="emoji">🌍</span>
+                    <span>DN (DiaspoNaija)</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Launch preparations
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Site completion
+                    </li>
+                </ul>
+                <span class="status-badge status-progress">In Progress</span>
+            </div>
+            
+            <div class="project-card priority-medium">
+                <div class="project-title">
+                    <span class="emoji">👥</span>
+                    <span>Novakid</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Complete employee tasks
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Employment phase completion
+                    </li>
+                </ul>
+                <span class="status-badge status-progress">In Progress</span>
+            </div>
+            
+            <div class="project-card priority-high">
+                <div class="project-title">
+                    <span class="emoji">💹</span>
+                    <span>ForexX</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Set up live account (9am-12pm)
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Account verification
+                    </li>
+                </ul>
+                <span class="status-badge status-pending">Not Started</span>
+            </div>
+            
+            <div class="project-card priority-medium">
+                <div class="project-title">
+                    <span class="emoji">📚</span>
+                    <span>TLPE</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Complete materials
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Complete training program
+                    </li>
+                </ul>
+                <span class="status-badge status-progress">In Progress</span>
+            </div>
+            
+            <div class="project-card priority-high">
+                <div class="project-title">
+                    <span class="emoji">🚀</span>
+                    <span>ME (MultEdge)</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        2026 CC completion
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Site revision & perfection
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Review documentation
+                    </li>
+                </ul>
+                <span class="status-badge status-progress">In Progress</span>
+            </div>
+            
+            <div class="project-card priority-medium">
+                <div class="project-title">
+                    <span class="emoji">📊</span>
+                    <span>KBN</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Goal setting
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Training completion
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        2026 Plan development
+                    </li>
+                </ul>
+                <span class="status-badge status-pending">Not Started</span>
+            </div>
+            
+            <div class="project-card priority-low">
+                <div class="project-title">
+                    <span class="emoji">💰</span>
+                    <span>F. 2026 Financial Projects</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Complete 10th phase
+                    </li>
+                </ul>
+                <span class="status-badge status-pending">Planning</span>
+            </div>
+            
+            <div class="project-card priority-low">
+                <div class="project-title">
+                    <span class="emoji">📅</span>
+                    <span>Our 2026 Plans</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        Finalize strategic planning
+                    </li>
+                </ul>
+                <span class="status-badge status-pending">Planning</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

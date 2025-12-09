@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiaspoNaija Volume 1 Launch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f9b0f 0%, #006400 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #0f9b0f;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 6px solid #0f9b0f;
+        }
+        
+        .section.discord {
+            border-top-color: #5865F2;
+        }
+        
+        .section.site {
+            border-top-color: #667eea;
+        }
+        
+        .section.team {
+            border-top-color: #ed8936;
+        }
+        
+        .section.social {
+            border-top-color: #E1306C;
+        }
+        
+        .section.marketing {
+            border-top-color: #38b2ac;
+        }
+        
+        .section h2 {
+            font-size: 26px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .emoji {
+            font-size: 30px;
+        }
+        
+        .task-list {
+            list-style: none;
+        }
+        
+        .task-item {
+            padding: 12px 0;
+            color: #4a5568;
+            font-size: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #0f9b0f;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .checkbox.checked {
+            background: #0f9b0f;
+            position: relative;
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .team-member {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .team-member strong {
+            color: #2d3748;
+            font-size: 16px;
+        }
+        
+        .team-member span {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .targets-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+        
+        .targets-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .target-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .target-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .target-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .target-label {
+            opacity: 0.9;
+        }
+        
+        .target-value {
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>🌍</span>
+                <span>DiaspoNaija Volume 1 Launch</span>
+            </h1>
+            <p class="subtitle">Premium Community Platform via Subscription</p>
+        </div>
+        
+        <div class="sections-grid">
+            <!-- Discord Readiness -->
+            <div class="section discord">
+                <h2>
+                    <span class="emoji">💬</span>
+                    <span>Discord Readiness</span>
+                </h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox checked"></div>
+                        <span>Set up channels</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox checked"></div>
+                        <span>Configure rules</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox checked"></div>
+                        <span>Assign admins</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Create intro to channels content</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Site Readiness -->
+            <div class="section site">
+                <h2>
+                    <span class="emoji">🌐</span>
+                    <span>Site Readiness</span>
+                </h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Confirm site functionality</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Test payment success flow</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up admin notification emails</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up customer notification emails</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Configure subscription reminder emails</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up business email access</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Finalize Community Engagement Plan</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Define mode of engagement (Self-initiated)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Identify topics/areas of engagement</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Prepare news/blogs/articles content</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Team Members -->
+            <div class="section team">
+                <h2>
+                    <span class="emoji">👥</span>
+                    <span>Team Members</span>
+                </h2>
+                <div class="team-member">
+                    <div><strong>Grace</strong></div>
+                    <div><span>Community Manager</span></div>
+                </div>
+                <div class="team-member">
+                    <div><strong>Moro</strong></div>
+                    <div><span>Admin/Proofreader</span></div>
+                </div>
+                <div class="team-member">
+                    <div><strong>Interns</strong></div>
+                    <div><span>Researchers & Writers</span></div>
+                </div>
+            </div>
+            
+            <!-- Social Media -->
+            <div class="section social">
+                <h2>
+                    <span class="emoji">📱</span>
+                    <span>Social Media</span>
+                </h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up Instagram profile</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up Facebook page (Test + Proj)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up Twitter account</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Set up LinkedIn page (Test + Proj)</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Marketing -->
+            <div class="section marketing">
+                <h2>
+                    <span class="emoji">📈</span>
+                    <span>Marketing Strategies</span>
+                </h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span><strong>Referral/Recommendation Program</strong></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>• PRP (Partner Referral Program)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>• NID (Network Incentive Distribution)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>• NLIN (Network Lead In)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>WhatsApp marketing setup</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Instagram marketing strategy</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Facebook marketing strategy</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Twitter marketing strategy</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Additional Items -->
+            <div class="section">
+                <h2>
+                    <span class="emoji">📋</span>
+                    <span>Additional Considerations</span>
+                </h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Logistics planning</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Cost analysis</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Home Investment (BR, BC, Others)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>BR Setup</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>Miscellaneous costs planning</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Targets Section -->
+        <div class="targets-section">
+            <h2>🎯 Subscription Targets & Revenue Goals</h2>
+            <div class="targets-grid">
+                <div class="target-card">
+                    <h3>November</h3>
+                    <div class="target-row">
+                        <span class="target-label">Low:</span>
+                        <span class="target-value">10 subs</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Mid:</span>
+                        <span class="target-value">$100</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">High:</span>
+                        <span class="target-value">$150</span>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <h3>December</h3>
+                    <div class="target-row">
+                        <span class="target-label">Low:</span>
+                        <span class="target-value">30 subs</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Mid:</span>
+                        <span class="target-value">$300</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">High:</span>
+                        <span class="target-value">$450</span>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <h3>January</h3>
+                    <div class="target-row">
+                        <span class="target-label">Mid:</span>
+                        <span class="target-value">100 subs</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">High:</span>
+                        <span class="target-value">$1000</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Target:</span>
+                        <span class="target-value">$1150</span>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <h3>February</h3>
+                    <div class="target-row">
+                        <span class="target-label">Low:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Mid:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">High:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <h3>March 🚀</h3>
+                    <div class="target-row">
+                        <span class="target-label">Low:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Mid:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                    <div class="target-row">
+                        <span class="target-label">Mega:</span>
+                        <span class="target-value">TBD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

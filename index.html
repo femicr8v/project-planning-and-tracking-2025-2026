@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Planning Suite - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .card-description {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .card-features li {
+            color: #718096;
+            font-size: 14px;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .featured-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .featured-card .card-title,
+        .featured-card .card-description,
+        .featured-card .card-features li {
+            color: white;
+        }
+        
+        .featured-card .card-features li::before {
+            color: #a5f3fc;
+        }
+        
+        .featured-card .btn {
+            background: white;
+            color: #667eea;
+        }
+        
+        .featured-card .btn:hover {
+            background: #f7fafc;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .stats-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-card {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Project Planning Suite</h1>
+            <p class="subtitle">Your Complete Project Management Dashboard</p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Visual Dashboards</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Tracked Tasks</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">9</div>
+                <div class="stat-label">Active Projects</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Timelines</div>
+            </div>
+        </div>
+        
+        <div class="cards-grid">
+            <!-- Featured Card -->
+            <div class="card featured-card">
+                <div class="card-icon">✅</div>
+                <div class="card-title">Interactive Checklist (START HERE)</div>
+                <div class="card-description">
+                    Your main hub for tracking daily progress. Click tasks to mark them complete, save your progress, and visualize completion rates in real-time.
+                </div>
+                <ul class="card-features">
+                    <li>Real-time progress tracking</li>
+                    <li>Auto-save functionality</li>
+                    <li>Visual progress bars</li>
+                    <li>Section-by-section breakdown</li>
+                </ul>
+                <a href="interactive-checklist.html" class="btn">Open Interactive Checklist →</a>
+            </div>
+            
+            <!-- Regular Cards -->
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">December 2025 Priorities</div>
+                <div class="card-description">
+                    Visual dashboard of all December milestones across EHA, DiaspoNaija, Novakid, ForexX, TLPE, ME, and KBN.
+                </div>
+                <ul class="card-features">
+                    <li>Priority-coded cards</li>
+                    <li>Status indicators</li>
+                    <li>9 active projects</li>
+                </ul>
+                <a href="dec-2025-priorities.html" class="btn">View Dashboard</a>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <div class="card-title">January 2026 Projects</div>
+                <div class="card-description">
+                    Timeline view of January initiatives including CV Oracle, SWD, TLP, Digital Literacy, and ME Socials.
+                </div>
+                <ul class="card-features">
+                    <li>Timeline visualization</li>
+                    <li>Action points highlighted</li>
+                    <li>5 major launches</li>
+                </ul>
+                <a href="jan-2026-projects.html" class="btn">View Timeline</a>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <div class="card-title">DiaspoNaija Launch Roadmap</div>
+                <div class="card-description">
+                    Complete launch plan with Discord, site, team, social media, marketing strategies, and subscription targets.
+                </div>
+                <ul class="card-features">
+                    <li>6 launch sections</li>
+                    <li>Revenue projections</li>
+                    <li>Team assignments</li>
+                </ul>
+                <a href="diasponaija-launch-roadmap.html" class="btn">View Roadmap</a>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <div class="card-title">Organizational Overview</div>
+                <div class="card-description">
+                    Portfolio view of all organizations: The Lean Plug, MultEdge, DiaspoNaija, KBN, SWD, and CV Oracle.
+                </div>
+                <ul class="card-features">
+                    <li>6 organization cards</li>
+                    <li>Strategic timeline</li>
+                    <li>Focus areas mapped</li>
+                </ul>
+                <a href="organizational-overview.html" class="btn">View Portfolio</a>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Master To-Do List</div>
+                <div class="card-description">
+                    Complete markdown document with all tasks organized by project, timeline, and priority. Perfect for printing or sharing.
+                </div>
+                <ul class="card-features">
+                    <li>Checkbox format</li>
+                    <li>100+ tasks documented</li>
+                    <li>Print-friendly</li>
+                </ul>
+                <a href="master-todo-list.md" class="btn" download>Download List</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>📖 Getting Started</h3>
+            <p>
+                <strong>New here?</strong> Start with the Interactive Checklist to track your daily progress.<br>
+                <strong>Planning a meeting?</strong> Use the December Priorities or Organizational Overview for presentations.<br>
+                <strong>Launching DiaspoNaija?</strong> The Launch Roadmap has everything you need.<br><br>
+                All files work offline and can be bookmarked for quick access. Your progress in the Interactive Checklist is automatically saved in your browser.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

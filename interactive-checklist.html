@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Master Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: #f7fafc;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 5px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #2d3748;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-progress {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 600;
+        }
+        
+        .toggle-icon {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .section-header.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+        
+        .section-content {
+            max-height: 5000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .section-content.collapsed {
+            max-height: 0;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .task-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+        }
+        
+        .checkbox-custom {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .task-item.completed .checkbox-custom {
+            background: #667eea;
+            border-color: #667eea;
+        }
+        
+        .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .task-item.completed .checkbox-custom::after {
+            opacity: 1;
+        }
+        
+        .task-text {
+            flex: 1;
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+        }
+        
+        .emoji {
+            font-size: 24px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .controls, .progress-bar-container {
+                display: none;
+            }
+            
+            .section-content {
+                max-height: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Master Interactive Checklist</h1>
+            <p style="color: #718096; margin-top: 10px;">Track your progress across all projects</p>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="remainingCount">0</div>
+                    <div class="stat-label">Remaining</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">Expand All</button>
+            <button class="btn btn-primary" onclick="collapseAll()">Collapse All</button>
+            <button class="btn btn-secondary" onclick="saveProgress()">💾 Save Progress</button>
+            <button class="btn btn-danger" onclick="resetAll()">🔄 Reset All</button>
+        </div>
+        
+        <div id="checklistContainer"></div>
+    </div>
+    
+    <script>
+        const checklistData = {
+            "December 2025 Priorities": {
+                emoji: "🎯",
+                tasks: [
+                    "EHA - Complete 10th milestone",
+                    "EHA - Launch phase",
+                    "DN - Launch preparations",
+                    "DN - Site completion",
+                    "Novakid - Complete employee tasks",
+                    "Novakid - Employment phase completion",
+                    "ForexX - Set up live account (9am-12pm)",
+                    "ForexX - Account verification",
+                    "TLPE - Complete materials",
+                    "TLPE - Complete training program",
+                    "ME - 2026 CC completion",
+                    "ME - Site revision & perfection",
+                    "ME - Review documentation",
+                    "KBN - Goal setting",
+                    "KBN - Training completion",
+                    "KBN - 2026 Plan development",
+                    "F.2026 - Complete 10th phase",
+                    "Our 2026 Plans - Finalize strategic planning"
+                ]
+            },
+            "Action Points": {
+                emoji: "⚡",
+                tasks: [
+                    "Call Apo (ME Site) - Schedule and complete call",
+                    "Tolusco/Olay TLP Elite - Follow up on program",
+                    "Alumni database update"
+                ]
+            },
+            "January 2026 Projects": {
+                emoji: "📅",
+                tasks: [
+                    "CV Oracle - Complete site development",
+                    "CV Oracle - Launch preparation",
+                    "SWD - Site development",
+                    "SWD - Testing and QA",
+                    "TLP - Site updates",
+                    "TLP - Content migration",
+                    "Digital Literacy - Blueprint completion",
+                    "Digital Literacy - Documentation",
+                    "ME Socials - Social media strategy",
+                    "ME Socials - Content calendar"
+                ]
+            },
+            "DiaspoNaija - Discord": {
+                emoji: "💬",
+                tasks: [
+                    "Set up channels ✓",
+                    "Configure rules ✓",
+                    "Assign admins ✓",
+                    "Create intro to channels content"
+                ],
+                preChecked: [0, 1, 2]
+            },
+            "DiaspoNaija - Site": {
+                emoji: "🌐",
+                tasks: [
+                    "Confirm site functionality",
+                    "Test payment success flow",
+                    "Set up admin notification emails",
+                    "Set up customer notification emails",
+                    "Configure subscription reminder emails",
+                    "Set up business email access",
+                    "Finalize Community Engagement Plan",
+                    "Define mode of engagement",
+                    "Identify topics/areas of engagement",
+                    "Prepare news/blogs/articles content"
+                ]
+            },
+            "DiaspoNaija - Team": {
+                emoji: "👥",
+                tasks: [
+                    "Grace - Community Manager onboarding",
+                    "Moro - Admin/Proofreader onboarding",
+                    "Interns - Researchers & Writers recruitment"
+                ]
+            },
+            "DiaspoNaija - Social Media": {
+                emoji: "📱",
+                tasks: [
+                    "Set up Instagram profile",
+                    "Set up Facebook page (Test + Proj)",
+                    "Set up Twitter account",
+                    "Set up LinkedIn page (Test + Proj)"
+                ]
+            },
+            "DiaspoNaija - Marketing": {
+                emoji: "📈",
+                tasks: [
+                    "Referral/Recommendation program setup",
+                    "PRP (Partner Referral Program)",
+                    "NID (Network Incentive Distribution)",
+                    "NLIN (Network Lead In)",
+                    "WhatsApp marketing setup",
+                    "Instagram marketing strategy",
+                    "Facebook marketing strategy",
+                    "Twitter marketing strategy"
+                ]
+            },
+            "Additional Items": {
+                emoji: "📋",
+                tasks: [
+                    "Logistics planning",
+                    "Cost analysis",
+                    "Home Investment planning",
+                    "BR Setup",
+                    "Miscellaneous costs planning"
+                ]
+            }
+        };
+        
+        function initChecklist() {
+            const container = document.getElementById('checklistContainer');
+            let taskId = 0;
+            
+            for (const [sectionName, sectionData] of Object.entries(checklistData)) {
+                const section = document.createElement('div');
+                section.className = 'section';
+                
+                const sectionHeader = document.createElement('div');
+                sectionHeader.className = 'section-header';
+                sectionHeader.onclick = () => toggleSection(sectionHeader);
+                
+                const titleDiv = document.createElement('div');
+                titleDiv.style.display = 'flex';
+                titleDiv.style.alignItems = 'center';
+                titleDiv.style.gap = '15px';
+                
+                const title = document.createElement('div');
+                title.className = 'section-title';
+                title.innerHTML = `<span class="emoji">${sectionData.emoji}</span> ${sectionName}`;
+                
+                const progress = document.createElement('div');
+                progress.className = 'section-progress';
+                progress.id = `progress-${sectionName}`;
+                progress.textContent = '0/' + sectionData.tasks.length;
+                
+                const toggleIcon = document.createElement('span');
+                toggleIcon.className = 'toggle-icon';
+                toggleIcon.textContent = '▼';
+                
+                titleDiv.appendChild(title);
+                sectionHeader.appendChild(titleDiv);
+                sectionHeader.appendChild(progress);
+                sectionHeader.appendChild(toggleIcon);
+                
+                const sectionContent = document.createElement('div');
+                sectionContent.className = 'section-content';
+                
+                sectionData.tasks.forEach((task, index) => {
+                    const taskItem = document.createElement('div');
+                    taskItem.className = 'task-item';
+                    taskItem.dataset.taskId = taskId;
+                    taskItem.dataset.section = sectionName;
+                    
+                    if (sectionData.preChecked && sectionData.preChecked.includes(index)) {
+                        taskItem.classList.add('completed');
+                    }
+                    
+                    taskItem.onclick = () => toggleTask(taskItem);
+                    
+                    const checkbox = document.createElement('div');
+                    checkbox.className = 'checkbox-custom';
+                    
+                    const taskText = document.createElement('div');
+                    taskText.className = 'task-text';
+                    taskText.textContent = task;
+                    
+                    taskItem.appendChild(checkbox);
+                    taskItem.appendChild(taskText);
+                    sectionContent.appendChild(taskItem);
+                    
+                    taskId++;
+                });
+                
+                section.appendChild(sectionHeader);
+                section.appendChild(sectionContent);
+                container.appendChild(section);
+            }
+            
+            loadProgress();
+            updateStats();
+        }
+        
+        function toggleTask(taskItem) {
+            taskItem.classList.toggle('completed');
+            updateStats();
+            updateSectionProgress(taskItem.dataset.section);
+        }
+        
+        function toggleSection(header) {
+            header.classList.toggle('collapsed');
+            header.nextElementSibling.classList.toggle('collapsed');
+        }
+        
+        function expandAll() {
+            document.querySelectorAll('.section-header').forEach(header => {
+                header.classList.remove('collapsed');
+                header.nextElementSibling.classList.remove('collapsed');
+            });
+        }
+        
+        function collapseAll() {
+            document.querySelectorAll('.section-header').forEach(header => {
+                header.classList.add('collapsed');
+                header.nextElementSibling.classList.add('collapsed');
+            });
+        }
+        
+        function updateStats() {
+            const allTasks = document.querySelectorAll('.task-item');
+            const completedTasks = document.querySelectorAll('.task-item.completed');
+            const total = allTasks.length;
+            const completed = completedTasks.length;
+            const remaining = total - completed;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('remainingCount').textContent = remaining;
+            document.getElementById('totalCount').textContent = total;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            // Update all section progress
+            for (const sectionName of Object.keys(checklistData)) {
+                updateSectionProgress(sectionName);
+            }
+        }
+        
+        function updateSectionProgress(sectionName) {
+            const sectionTasks = document.querySelectorAll(`.task-item[data-section="${sectionName}"]`);
+            const completedTasks = Array.from(sectionTasks).filter(t => t.classList.contains('completed'));
+            const progressElement = document.getElementById(`progress-${sectionName}`);
+            if (progressElement) {
+                progressElement.textContent = `${completedTasks.length}/${sectionTasks.length}`;
+            }
+        }
+        
+        function saveProgress() {
+            const completedTasks = [];
+            document.querySelectorAll('.task-item.completed').forEach(task => {
+                completedTasks.push(task.dataset.taskId);
+            });
+            localStorage.setItem('checklistProgress', JSON.stringify(completedTasks));
+            alert('Progress saved successfully! ✅');
+        }
+        
+        function loadProgress() {
+            const saved = localStorage.getItem('checklistProgress');
+            if (saved) {
+                const completedTasks = JSON.parse(saved);
+                completedTasks.forEach(taskId => {
+                    const task = document.querySelector(`[data-task-id="${taskId}"]`);
+                    if (task) {
+                        task.classList.add('completed');
+                    }
+                });
+                updateStats();
+            }
+        }
+        
+        function resetAll() {
+            if (confirm('Are you sure you want to reset all tasks? This cannot be undone.')) {
+                document.querySelectorAll('.task-item').forEach(task => {
+                    task.classList.remove('completed');
+                });
+                localStorage.removeItem('checklistProgress');
+                updateStats();
+                
+                // Re-check pre-checked items
+                document.querySelectorAll('.task-item').forEach((task, index) => {
+                    const sectionName = task.dataset.section;
+                    const sectionData = checklistData[sectionName];
+                    const taskIndex = Array.from(task.parentElement.children).indexOf(task);
+                    if (sectionData.preChecked && sectionData.preChecked.includes(taskIndex)) {
+                        task.classList.add('completed');
+                    }
+                });
+                updateStats();
+            }
+        }
+        
+        // Initialize on load
+        initChecklist();
+    </script>
+</body>
+</html>
